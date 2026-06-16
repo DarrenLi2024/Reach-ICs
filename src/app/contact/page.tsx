@@ -56,7 +56,7 @@ export default function ContactPage() {
                     <Mail size={18} className="text-[#48BFE4] mt-0.5" />
                     <div>
                       <p className="text-sm font-semibold text-[#0D1520]">Email</p>
-                      <p className="text-sm text-slate-500">sales@reach-ics.com</p>
+                      <p className="text-sm text-slate-500">ruby@reach-ics.com</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">

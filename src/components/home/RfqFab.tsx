@@ -61,7 +61,7 @@ export function RfqFab() {
                   </div>
                 </a>
 
-                <a href="mailto:sales@reach-ics.com"
+                <a href="mailto:ruby@reach-ics.com"
                   className="flex items-center gap-3 p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.06] hover:bg-white/[0.08] transition-all group">
                   <div className="w-10 h-10 rounded-full bg-white/[0.06] flex items-center justify-center">
                     <Mail size={18} className="text-[#C7924B]" />

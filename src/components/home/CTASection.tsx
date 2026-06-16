@@ -20,7 +20,7 @@ const ctaCards = [
     icon: MailQuestion,
     title: 'Email Inquiry',
     desc: 'Send us your RFQ and receive a detailed proposal within one business day.',
-    href: 'mailto:sales@reach-ics.com',
+    href: 'mailto:ruby@reach-ics.com',
     accent: 'yellow' as const,
   },
 ]

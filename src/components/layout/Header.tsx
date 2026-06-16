@@ -41,8 +41,8 @@ export function Header() {
               <Phone size={12} /> +86 139 7219 2481
             </a>
             <span className="w-px h-3 bg-slate-400/20" />
-            <a href="mailto:sales@reach-ics.com" className="flex items-center gap-1.5 hover:text-[#48BFE4] transition-colors">
-              <Mail size={12} /> sales@reach-ics.com
+            <a href="mailto:ruby@reach-ics.com" className="flex items-center gap-1.5 hover:text-[#48BFE4] transition-colors">
+              <Mail size={12} /> ruby@reach-ics.com
             </a>
             <span className="w-px h-3 bg-slate-400/20" />
             <span className="flex items-center gap-1.5">
