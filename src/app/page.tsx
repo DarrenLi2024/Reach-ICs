@@ -1,7 +1,8 @@
-import { lazy, Suspense } from 'react'
+import dynamic from 'next/dynamic'
+import { Suspense } from 'react'
 
-// --- First Screen — Critical Path ---
-import { HeroSection } from '@/components/home/HeroSection'
+// --- First Screen — Critical Path (with SSR-safe wrappers) ---
+const HeroSection = dynamic(() => import('@/components/home/HeroSection').then(m => ({ default: m.HeroSection })), { ssr: false })
 import { LiveTicker } from '@/components/home/LiveTicker'
 import { TrustBanner } from '@/components/home/TrustBanner'
 import { CapabilitiesSection } from '@/components/home/CapabilitiesSection'
@@ -9,18 +10,18 @@ import { BomUploadZone } from '@/components/home/BomUploadZone'
 import { ProductSection } from '@/components/home/ProductSection'
 
 // --- Below Fold — Lazy Loaded ---
-const BrandMarquee       = lazy(() => import('@/components/home/BrandMarquee').then(m => ({ default: m.BrandMarquee })))
-const PriceCalculator    = lazy(() => import('@/components/home/PriceCalculator').then(m => ({ default: m.PriceCalculator })))
-const QualitySection     = lazy(() => import('@/components/home/QualitySection').then(m => ({ default: m.QualitySection })))
-const MarketDashboard    = lazy(() => import('@/components/home/MarketDashboard').then(m => ({ default: m.MarketDashboard })))
-const SupplierGlobe      = lazy(() => import('@/components/home/SupplierGlobe').then(m => ({ default: m.SupplierGlobe })))
-const IndustrySection    = lazy(() => import('@/components/home/IndustrySection').then(m => ({ default: m.IndustrySection })))
-const HotPartsSection    = lazy(() => import('@/components/home/HotPartsSection').then(m => ({ default: m.HotPartsSection })))
-const TestimonialsSection = lazy(() => import('@/components/home/TestimonialsSection').then(m => ({ default: m.TestimonialsSection })))
-const CertWall           = lazy(() => import('@/components/home/CertWall').then(m => ({ default: m.CertWall })))
-const NewsSection        = lazy(() => import('@/components/home/NewsSection').then(m => ({ default: m.NewsSection })))
-const CTASection         = lazy(() => import('@/components/home/CTASection').then(m => ({ default: m.CTASection })))
-const RfqFab             = lazy(() => import('@/components/home/RfqFab').then(m => ({ default: m.RfqFab })))
+const BrandMarquee       = dynamic(() => import('@/components/home/BrandMarquee').then(m => ({ default: m.BrandMarquee })))
+const PriceCalculator    = dynamic(() => import('@/components/home/PriceCalculator').then(m => ({ default: m.PriceCalculator })))
+const QualitySection     = dynamic(() => import('@/components/home/QualitySection').then(m => ({ default: m.QualitySection })))
+const MarketDashboard    = dynamic(() => import('@/components/home/MarketDashboard').then(m => ({ default: m.MarketDashboard })))
+const SupplierGlobe      = dynamic(() => import('@/components/home/SupplierGlobe').then(m => ({ default: m.SupplierGlobe })))
+const IndustrySection    = dynamic(() => import('@/components/home/IndustrySection').then(m => ({ default: m.IndustrySection })))
+const HotPartsSection    = dynamic(() => import('@/components/home/HotPartsSection').then(m => ({ default: m.HotPartsSection })))
+const TestimonialsSection = dynamic(() => import('@/components/home/TestimonialsSection').then(m => ({ default: m.TestimonialsSection })))
+const CertWall           = dynamic(() => import('@/components/home/CertWall').then(m => ({ default: m.CertWall })))
+const NewsSection        = dynamic(() => import('@/components/home/NewsSection').then(m => ({ default: m.NewsSection })))
+const CTASection         = dynamic(() => import('@/components/home/CTASection').then(m => ({ default: m.CTASection })))
+const RfqFab             = dynamic(() => import('@/components/home/RfqFab').then(m => ({ default: m.RfqFab })))
 
 function Loading() {
   return <div className="h-32 flex items-center justify-center bg-slate-50/50">

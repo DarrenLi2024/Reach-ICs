@@ -302,14 +302,12 @@ export const newsArticles = [
 
 // ---- 时间轴 (About) ----
 export const timeline = [
-  { year: '2018', event: 'Founded in Shenzhen, China — focused on electronic component distribution across Asia-Pacific.' },
-  { year: '2019', event: 'Established first international partnership with European manufacturers. Expanded regional presence across Asia-Pacific.' },
-  { year: '2020', event: 'Achieved ISO 9001:2015 certification. Built in-house quality inspection laboratory with X-Ray and decap capabilities.' },
-  { year: '2021', event: 'Surpassed 100 active clients. Launched BOM cost optimization service using proprietary AI matching algorithms.' },
-  { year: '2022', event: '200+ clients milestone. Added supply chain financing program to support growing customer base.' },
-  { year: '2023', event: 'Reached 500+ global manufacturer partnerships. Expanded warehousing to 4 locations across Asia and Europe.' },
-  { year: '2024', event: 'New headquarters at HuaYun Building, Futian District, Shenzhen. 20+ professional staff and growing.' },
-  { year: '2025', event: 'ISO 9001:2015 recertified. Launched real-time BOM quoting platform with 24-hour response guarantee.' },
+  { year: '2025', event: 'Reach IC was founded in Shenzhen, China by Ruby Lee and David Xu — two veterans with deep roots in semiconductor distribution. From day one, the mission was clear: build a nimble, trustworthy alternative to the slow-moving legacy distributors.' },
+  { year: '2025', event: 'Within months of launch, the company secured its first major partnerships with leading Asian manufacturers, giving clients direct access to competitive pricing and verified inventory across MCU, FPGA, Memory, and PMIC lines.' },
+  { year: '2025', event: 'Achieved ISO 9001:2015 certification and established an in-house quality lab equipped with X-Ray inspection, decapsulation analysis, and functional testing — ensuring every component shipped meets the highest standards.' },
+  { year: '2026', event: 'Launched the real-time BOM quoting platform, delivering 24-hour response on complex bills of materials. The proprietary AI matching engine now cross-references millions of parts to find optimal price-availability pairs.' },
+  { year: '2026', event: 'Surpassed 300+ active clients across automotive, industrial, medical, and consumer electronics. Expanded warehousing to Hong Kong and built a 500+ manufacturer partner network spanning Asia, Europe, and the Americas.' },
+  { year: '2026', event: 'Introduced supply chain financing programs and flexible payment terms, helping clients optimize working capital in an unpredictable market. Added deep expertise in EOL and shortage-component sourcing.' },
 ]
 
 // ---- 团队成员 ----
@@ -350,18 +348,7 @@ export const globalOffices = [
     address: 'Unit 1508, Tower A, Regent Centre, Kwai Chung, Hong Kong',
     phone: '+852 2159 3847',
   },
-  {
-    city: 'Singapore',
-    role: 'Southeast Asia Office',
-    address: '1 Raffles Place, #20-61, One Raffles Place, Singapore 048616',
-    phone: '+65 6805 1923',
-  },
-  {
-    city: 'Munich',
-    role: 'European Office',
-    address: 'Landsberger Str. 302, 80687 München, Germany',
-    phone: '+49 89 2154 7832',
-  },
+
 ]
 
 // ---- 公司价值观 ----
@@ -422,8 +409,6 @@ export interface SupplierNode {
 export const supplierNodes: SupplierNode[] = [
   { id: 'sz', city: 'Shenzhen', country: 'China', lat: 22.543, lng: 114.058, type: 'hq', suppliers: 280 },
   { id: 'hk', city: 'Hong Kong', country: 'China', lat: 22.319, lng: 114.169, type: 'warehouse', suppliers: 150 },
-  { id: 'sg', city: 'Singapore', country: 'Singapore', lat: 1.352, lng: 103.820, type: 'office', suppliers: 95 },
-  { id: 'mu', city: 'Munich', country: 'Germany', lat: 48.135, lng: 11.582, type: 'office', suppliers: 45 },
   { id: 'tw', city: 'Taipei', country: 'Taiwan', lat: 25.033, lng: 121.565, type: 'partner', suppliers: 120 },
   { id: 'kr', city: 'Seoul', country: 'South Korea', lat: 37.566, lng: 126.978, type: 'partner', suppliers: 80 },
   { id: 'jp', city: 'Tokyo', country: 'Japan', lat: 35.676, lng: 139.650, type: 'partner', suppliers: 110 },

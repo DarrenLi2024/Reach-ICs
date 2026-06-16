@@ -1,15 +1,21 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { TrendingUp, TrendingDown, Zap } from 'lucide-react'
 import { inventoryTicker } from '@/lib/data'
 
 export function LiveTicker() {
-  const [offset, setOffset] = useState(0)
+  const [mounted, setMounted] = useState(false)
+  const offsetRef = useRef(0)
+  const elRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    setMounted(true)
+    const el = elRef.current
+    if (!el) return
     const timer = setInterval(() => {
-      setOffset((prev) => (prev - 0.3))
+      offsetRef.current -= 0.3
+      el.style.transform = `translateX(${offsetRef.current}px)`
     }, 30)
     return () => clearInterval(timer)
   }, [])
@@ -30,7 +36,7 @@ export function LiveTicker() {
       <div className="absolute right-0 top-0 bottom-0 z-20 w-32 bg-gradient-to-l from-[#0D1520] to-transparent pointer-events-none" />
 
       {/* Scrolling Items */}
-      <div className="flex items-center gap-0" style={{ transform: `translateX(${offset}px)`, willChange: 'transform' }}>
+      <div ref={elRef} className="flex items-center gap-0" style={mounted ? { willChange: 'transform' } : undefined}>
         {items.map((item, i) => (
           <div key={`${item.part}-${i}`} className="flex items-center gap-4 px-5 py-1.5 shrink-0 border-r border-white/[0.04]">
             <span className="text-xs font-mono text-white font-medium">{item.part}</span>
