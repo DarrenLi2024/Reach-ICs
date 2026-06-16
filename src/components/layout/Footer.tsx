@@ -21,13 +21,6 @@ const footerLinks = {
   })),
 }
 
-const offices = [
-  { city: 'Shenzhen', addr: '#626 HuaYun Bldg, Futian, Shenzhen' },
-  { city: 'Hong Kong', addr: 'Unit 1508, Tower A, Regent Centre' },
-  { city: 'Singapore', addr: '1 Raffles Place, #20-61' },
-  { city: 'Munich', addr: 'Landsberger Str. 302, München' },
-]
-
 export function Footer() {
   return (
     <footer className="bg-[#0D1520] text-slate-400">
@@ -50,7 +43,13 @@ export function Footer() {
             <p className="text-sm leading-relaxed max-w-sm">
               Your reliable global electronic component partner. ISO 9001 certified, 500+ manufacturer partnerships, delivering quality and agility worldwide.
             </p>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5 text-xs text-slate-400/50">
+              <MapPin size={12} className="text-[#48BFE4] shrink-0" />
+              <span>
+                #626 HuaYun Building, Futian District, Shenzhen, China
+              </span>
+            </div>
+            <div className="flex items-center gap-3 pt-1">
               <a href="#" className="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center hover:bg-[#48BFE4] hover:text-[#0D1520] transition-all">
                 <Linkedin size={16} />
               </a>
@@ -78,21 +77,6 @@ export function Footer() {
               </ul>
             </div>
           ))}
-        </div>
-
-        {/* Offices Bar */}
-        <div className="mt-14 pt-8 border-t border-white/5">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {offices.map((office) => (
-              <div key={office.city} className="flex items-start gap-2">
-                <MapPin size={14} className="text-[#48BFE4] mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-white text-xs font-semibold">{office.city}</p>
-                  <p className="text-xs text-slate-400/60 leading-relaxed">{office.addr}</p>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
 
