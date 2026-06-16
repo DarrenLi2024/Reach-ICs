@@ -19,7 +19,7 @@ export const trustStats = [
   { label: 'Clients Served', value: 300, suffix: '+' },
   { label: 'Manufacturer Partners', value: 500, suffix: '+' },
   { label: 'On-Time Delivery', value: 99.7, suffix: '%' },
-  { label: 'Global Offices', value: 4, suffix: '' },
+  { label: 'Countries Served', value: 30, suffix: '+' },
 ]
 
 // ---- 核心能力 ----
@@ -303,7 +303,7 @@ export const newsArticles = [
 // ---- 时间轴 (About) ----
 export const timeline = [
   { year: '2018', event: 'Founded in Shenzhen, China — focused on electronic component distribution across Asia-Pacific.' },
-  { year: '2019', event: 'Established first international partnership with European manufacturers. Expanded to 3 regional offices.' },
+  { year: '2019', event: 'Established first international partnership with European manufacturers. Expanded regional presence across Asia-Pacific.' },
   { year: '2020', event: 'Achieved ISO 9001:2015 certification. Built in-house quality inspection laboratory with X-Ray and decap capabilities.' },
   { year: '2021', event: 'Surpassed 100 active clients. Launched BOM cost optimization service using proprietary AI matching algorithms.' },
   { year: '2022', event: '200+ clients milestone. Added supply chain financing program to support growing customer base.' },
@@ -340,7 +340,7 @@ export const teamMembers = [
 export const globalOffices = [
   {
     city: 'Shenzhen',
-    role: 'Global Headquarters',
+    role: 'Headquarters',
     address: '#626 HuaYun Building, FuTian District, Shenzhen, China',
     phone: '+86 139 7219 2481',
   },

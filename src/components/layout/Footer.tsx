@@ -22,7 +22,7 @@ const footerLinks = {
 }
 
 const offices = [
-  { city: 'Shenzhen (HQ)', addr: '#626 HuaYun Bldg, Futian, Shenzhen' },
+  { city: 'Shenzhen', addr: '#626 HuaYun Bldg, Futian, Shenzhen' },
   { city: 'Hong Kong', addr: 'Unit 1508, Tower A, Regent Centre' },
   { city: 'Singapore', addr: '1 Raffles Place, #20-61' },
   { city: 'Munich', addr: 'Landsberger Str. 302, München' },

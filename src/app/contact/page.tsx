@@ -71,7 +71,7 @@ export default function ContactPage() {
 
               {/* Offices */}
               <div>
-                <h3 className="text-base font-semibold text-[#0D1520] mb-4">Global Offices</h3>
+                <h3 className="text-base font-semibold text-[#0D1520] mb-4">Our Locations</h3>
                 <div className="space-y-4">
                   {globalOffices.map((o) => (
                     <div key={o.city} className="glass-card p-4">

@@ -40,7 +40,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
               { v: '2018', l: 'Founded' },
-              { v: '4', l: 'Global Offices' },
+              { v: '30+', l: 'Countries Served' },
               { v: '20+', l: 'Professional Team' },
               { v: '300+', l: 'Clients Served' },
             ].map((s) => (
@@ -119,7 +119,7 @@ export default function AboutPage() {
           <Globe size={32} className="text-[#48BFE4] mx-auto mb-4" />
           <h2 className="heading-lg text-[#0D1520] mb-4">Global Presence</h2>
           <p className="text-slate-500 mb-12 max-w-lg mx-auto">
-            Four strategic locations to serve clients worldwide with local expertise and global reach.
+            Strategic locations to serve clients worldwide with local expertise and global reach.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {globalOffices.map((o) => (
