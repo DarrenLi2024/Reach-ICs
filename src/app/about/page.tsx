@@ -39,7 +39,7 @@ export default function AboutPage() {
         <div className="section-padding">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
-              { v: '2018', l: 'Founded' },
+              { v: '2025', l: 'Founded' },
               { v: '30+', l: 'Countries Served' },
               { v: '20+', l: 'Professional Team' },
               { v: '300+', l: 'Clients Served' },
