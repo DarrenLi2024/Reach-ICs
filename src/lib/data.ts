@@ -315,14 +315,14 @@ export const timeline = [
 // ---- 团队成员 ----
 export const teamMembers = [
   {
-    name: 'David Zhang',
+    name: 'Ruby Lee',
     role: 'Founder & CEO',
-    bio: '15 years in semiconductor distribution. Former Regional Director at Arrow Electronics Asia.',
+    bio: '8 years in semiconductor distribution. Former Regional Director at Arrow Electronics Asia.',
   },
   {
-    name: 'Sophie Wang',
+    name: 'David Xu',
     role: 'VP of Global Sourcing',
-    bio: '12 years of supply chain management. Previously at Avnet and Future Electronics.',
+    bio: '15 years of supply chain management. Previously at Avnet and Future Electronics.',
   },
   {
     name: 'Dr. James Liu',
@@ -330,7 +330,7 @@ export const teamMembers = [
     bio: 'PhD in Materials Science. 10 years in component reliability testing and failure analysis.',
   },
   {
-    name: 'Emily Chen',
+    name: 'Mia Chen',
     role: 'Head of Operations',
     bio: '8 years in international logistics. Expert in cross-border trade compliance and customs.',
   },
