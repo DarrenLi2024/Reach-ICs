@@ -1,3 +1,4 @@
+import { translator, localHref, type Locale } from '@/lib/i18n'
 import Link from 'next/link'
 import { Upload, PhoneCall, MailQuestion } from 'lucide-react'
 
@@ -31,7 +32,8 @@ const accentClasses = {
   yellow: 'bg-[#71B941]/10 text-[#D6DB30] border-[#D6DB30]/20 group-hover:bg-[#D6DB30] group-hover:text-[#0D1520]',
 }
 
-export function CTASection() {
+export function CTASection({ locale }: { locale: Locale }) {
+  const t = translator(locale)
   return (
     <section className="section-spacing bg-[#0D1520] relative overflow-hidden">
       {/* BG */}
@@ -44,11 +46,11 @@ export function CTASection() {
 
       <div className="section-padding relative z-10 text-center">
         <h2 className="heading-lg text-white mb-4">
-          Ready to Streamline Your{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-br from-[#1676B9] via-[#48BFE4] to-[#D6DB30]">Supply Chain?</span>
+          {t('Ready to Streamline Your')}{' '}
+          <span className="text-transparent bg-clip-text bg-gradient-to-br from-[#1676B9] via-[#48BFE4] to-[#D6DB30]">{t('Supply Chain?')}</span>
         </h2>
         <p className="text-slate-400 max-w-xl mx-auto mb-12 text-lg leading-relaxed">
-          Three ways to get started. Choose the option that works best for your team.
+          {t('Three ways to get started. Choose the option that works best for your team.')}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 content-container-narrow">
@@ -57,14 +59,14 @@ export function CTASection() {
             return (
               <Link
                 key={card.title}
-                href={card.href}
+                href={localHref(locale, card.href)}
                 className="group glass-card-dark p-8 hover:-translate-y-1 transition-all duration-300 text-center"
               >
                 <div className={`inline-flex items-center justify-center w-14 h-14 rounded-xl border mb-5 transition-all ${accentClasses[card.accent]}`}>
                   <Icon size={24} />
                 </div>
-                <h3 className="text-base font-semibold text-white mb-2">{card.title}</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">{card.desc}</p>
+                <h3 className="text-base font-semibold text-white mb-2">{t(card.title)}</h3>
+                <p className="text-xs text-slate-400 leading-relaxed">{t(card.desc)}</p>
               </Link>
             )
           })}

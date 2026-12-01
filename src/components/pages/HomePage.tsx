@@ -1,8 +1,8 @@
+import type { Locale } from '@/lib/i18n'
 import dynamic from 'next/dynamic'
 import { Suspense } from 'react'
 
-// --- First Screen — Critical Path (with SSR-safe wrappers) ---
-const HeroSection = dynamic(() => import('@/components/home/HeroSection').then(m => ({ default: m.HeroSection })), { ssr: false })
+import { HeroSection } from '@/components/home/HeroSection'
 import { LiveTicker } from '@/components/home/LiveTicker'
 import { TrustBanner } from '@/components/home/TrustBanner'
 import { CapabilitiesSection } from '@/components/home/CapabilitiesSection'
@@ -11,7 +11,6 @@ import { ProductSection } from '@/components/home/ProductSection'
 
 // --- Below Fold — Lazy Loaded ---
 const BrandMarquee       = dynamic(() => import('@/components/home/BrandMarquee').then(m => ({ default: m.BrandMarquee })))
-const PriceCalculator    = dynamic(() => import('@/components/home/PriceCalculator').then(m => ({ default: m.PriceCalculator })))
 const QualitySection     = dynamic(() => import('@/components/home/QualitySection').then(m => ({ default: m.QualitySection })))
 const MarketDashboard    = dynamic(() => import('@/components/home/MarketDashboard').then(m => ({ default: m.MarketDashboard })))
 const SupplierGlobe      = dynamic(() => import('@/components/home/SupplierGlobe').then(m => ({ default: m.SupplierGlobe })))
@@ -29,30 +28,29 @@ function Loading() {
   </div>
 }
 
-export default function HomePage() {
+export default function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
       {/* Critical */}
-      <HeroSection />
-      <LiveTicker />
-      <TrustBanner />
-      <CapabilitiesSection />
-      <BomUploadZone />
-      <ProductSection />
+      <HeroSection locale={locale} />
+      <LiveTicker locale={locale} />
+      <TrustBanner locale={locale} />
+      <CapabilitiesSection locale={locale} />
+      <BomUploadZone locale={locale} />
+      <ProductSection locale={locale} />
 
       {/* Lazy */}
-      <Suspense fallback={<Loading />}><BrandMarquee /></Suspense>
-      <Suspense fallback={<Loading />}><PriceCalculator /></Suspense>
-      <Suspense fallback={<Loading />}><QualitySection /></Suspense>
-      <Suspense fallback={<Loading />}><MarketDashboard /></Suspense>
-      <Suspense fallback={<Loading />}><SupplierGlobe /></Suspense>
-      <Suspense fallback={<Loading />}><IndustrySection /></Suspense>
-      <Suspense fallback={<Loading />}><HotPartsSection /></Suspense>
-      <Suspense fallback={<Loading />}><TestimonialsSection /></Suspense>
-      <Suspense fallback={<Loading />}><CertWall /></Suspense>
-      <Suspense fallback={<Loading />}><NewsSection /></Suspense>
-      <Suspense fallback={<Loading />}><CTASection /></Suspense>
-      <Suspense fallback={<Loading />}><RfqFab /></Suspense>
+      <Suspense fallback={<Loading />}><BrandMarquee locale={locale} /></Suspense>
+      <Suspense fallback={<Loading />}><QualitySection locale={locale} /></Suspense>
+      <Suspense fallback={<Loading />}><MarketDashboard locale={locale} /></Suspense>
+      <Suspense fallback={<Loading />}><SupplierGlobe locale={locale} /></Suspense>
+      <Suspense fallback={<Loading />}><IndustrySection locale={locale} /></Suspense>
+      <Suspense fallback={<Loading />}><HotPartsSection locale={locale} /></Suspense>
+      <Suspense fallback={<Loading />}><TestimonialsSection locale={locale} /></Suspense>
+      <Suspense fallback={<Loading />}><CertWall locale={locale} /></Suspense>
+      <Suspense fallback={<Loading />}><NewsSection locale={locale} /></Suspense>
+      <Suspense fallback={<Loading />}><CTASection locale={locale} /></Suspense>
+      <Suspense fallback={<Loading />}><RfqFab locale={locale} /></Suspense>
     </>
   )
 }

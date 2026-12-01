@@ -1,11 +1,13 @@
 'use client'
 
+import { translator, type Locale } from '@/lib/i18n'
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { marketData } from '@/lib/data'
 import { TrendingUp, TrendingDown, Gauge, Flame } from 'lucide-react'
 
-export function MarketDashboard() {
+export function MarketDashboard({ locale }: { locale: Locale }) {
+  const t = translator(locale)
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-80px' })
 
@@ -13,12 +15,12 @@ export function MarketDashboard() {
     <section className="section-spacing bg-white">
       <div className="section-padding content-container-narrow" ref={ref}>
         <div className="text-center mb-12">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C7924B] mb-3 block">Market Intelligence</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C7924B] mb-3 block">{t('Market Intelligence')}</span>
           <h2 className="heading-lg text-slate-900 mb-3">
-            Component Market <span className="text-[#48BFE4]">Dashboard</span>
+            {t('Component Market') + ' '} <span className="text-[#48BFE4]">{t('Dashboard')}</span>
           </h2>
           <p className="text-slate-500 text-sm max-w-lg mx-auto">
-            Real-time lead time trends, pricing indices, and demand heatmaps across major component categories.
+            {t('Real-time lead time trends, pricing indices, and demand heatmaps across major component categories.')}
           </p>
         </div>
 
@@ -31,14 +33,14 @@ export function MarketDashboard() {
           <div className="glass-card p-6">
             <div className="flex items-center gap-2 mb-6">
               <Gauge size={16} className="text-[#48BFE4]" />
-              <h3 className="text-sm font-semibold text-slate-800">Lead Time (Weeks)</h3>
+              <h3 className="text-sm font-semibold text-slate-800">{t('Lead Time (Weeks)')}</h3>
             </div>
             <div className="space-y-3">
               {marketData.leadTimes.map((item) => (
                 <div key={item.category} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-600 font-medium">{item.category}</span>
-                    <span className="font-mono text-slate-400">{item.weeks}w</span>
+                    <span className="text-slate-600 font-medium">{t(item.category)}</span>
+                    <span className="font-mono text-slate-400">{item.weeks}{t('w')}</span>
                   </div>
                   <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
                     <motion.div
@@ -59,14 +61,14 @@ export function MarketDashboard() {
           <div className="glass-card p-6">
             <div className="flex items-center gap-2 mb-6">
               <Flame size={16} className="text-[#D6DB30]" />
-              <h3 className="text-sm font-semibold text-slate-800">Hottest Categories</h3>
-              <span className="text-[10px] text-slate-400 ml-auto">Demand Index</span>
+              <h3 className="text-sm font-semibold text-slate-800">{t('Hottest Categories')}</h3>
+              <span className="text-[10px] text-slate-400 ml-auto">{t('Demand Index')}</span>
             </div>
             <div className="space-y-3">
               {marketData.hotCategories.map((item) => (
                 <div key={item.name} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-600 font-medium">{item.name}</span>
+                    <span className="text-slate-600 font-medium">{t(item.name)}</span>
                     <span className="font-mono font-semibold text-[#71B941] flex items-center gap-1">
                       <TrendingUp size={10} />+{item.change}%
                     </span>
@@ -91,8 +93,8 @@ export function MarketDashboard() {
         >
           <div className="flex items-center gap-2 mb-4">
             <TrendingUp size={16} className="text-[#71B941]" />
-            <h3 className="text-sm font-semibold text-slate-800">Component Price Index — 2026</h3>
-            <span className="text-xs font-mono text-[#71B941] ml-auto">+5.7% YTD</span>
+            <h3 className="text-sm font-semibold text-slate-800">{t('Component Price Index — 2026')}</h3>
+            <span className="text-xs font-mono text-[#71B941] ml-auto">{t('+5.7% YTD')}</span>
           </div>
           {/* Mini bar chart */}
           <div className="flex items-end gap-3 h-24">
@@ -103,7 +105,7 @@ export function MarketDashboard() {
                   initial={{ height: 0 }} animate={isInView ? { height: `${(item.value / 110) * 100}%` } : {}}
                   transition={{ duration: 0.8, delay: 0.5 }}
                   className="w-full bg-gradient-to-t from-[#48BFE4]/40 to-[#48BFE4] rounded-t-md min-h-[4px]" />
-                <span className="text-[10px] text-slate-400">{item.month}</span>
+                <span className="text-[10px] text-slate-400">{t(item.month)}</span>
               </div>
             ))}
           </div>

@@ -1,3 +1,4 @@
+import { translator, localHref, type Locale } from '@/lib/i18n'
 import Link from 'next/link'
 import { Mail, Phone, MapPin, Linkedin, MessageCircle, ExternalLink } from 'lucide-react'
 import { productCategories } from '@/lib/data'
@@ -21,7 +22,8 @@ const footerLinks = {
   })),
 }
 
-export function Footer() {
+export function Footer({ locale }: { locale: Locale }) {
+  const t = translator(locale)
   return (
     <footer className="bg-[#0D1520] text-slate-400">
       {/* Main Footer */}
@@ -41,12 +43,12 @@ export function Footer() {
               </div>
             </div>
             <p className="text-sm leading-relaxed max-w-sm">
-              Your reliable global electronic component partner. ISO 9001 certified, 500+ manufacturer partnerships, delivering quality and agility worldwide.
+              {t('Your reliable global electronic component partner. ISO 9001 certified, 500+ manufacturer partnerships, delivering quality and agility worldwide.')}
             </p>
             <div className="flex items-center gap-1.5 text-xs text-slate-400/50">
               <MapPin size={12} className="text-[#48BFE4] shrink-0" />
               <span>
-                #626 HuaYun Building, Futian District, Shenzhen, China
+                {t('#626 HuaYun Building, Futian District, Shenzhen, China')}
               </span>
             </div>
             <div className="flex items-center gap-3 pt-1">
@@ -65,12 +67,12 @@ export function Footer() {
           {/* Link Columns */}
           {Object.entries(footerLinks).map(([title, links]) => (
             <div key={title} className="space-y-3">
-              <h4 className="text-white font-semibold text-sm tracking-wide uppercase">{title}</h4>
+              <h4 className="text-white font-semibold text-sm tracking-wide uppercase">{t(title)}</h4>
               <ul className="space-y-2">
                 {links.map((link) => (
                   <li key={link.label}>
-                    <Link href={link.href} className="text-sm hover:text-[#48BFE4] transition-colors link-underline">
-                      {link.label}
+                    <Link href={localHref(locale, link.href)} className="text-sm hover:text-[#48BFE4] transition-colors link-underline">
+                      {t(link.label)}
                     </Link>
                   </li>
                 ))}
@@ -83,11 +85,11 @@ export function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-white/5">
         <div className="section-padding py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-          <p>© {new Date().getFullYear()} Reach IC Limited. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {' ' + t('Reach IC Limited. All rights reserved.')}</p>
           <div className="flex items-center gap-4">
-            <Link href="#" className="hover:text-[#48BFE4] transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-[#48BFE4] transition-colors">Terms of Service</Link>
-            <span className="text-slate-400/40">ISO 9001:2015 Certified</span>
+            <Link href="#" className="hover:text-[#48BFE4] transition-colors">{t('Privacy Policy')}</Link>
+            <Link href="#" className="hover:text-[#48BFE4] transition-colors">{t('Terms of Service')}</Link>
+            <span className="text-slate-400/40">{t('ISO 9001:2015 Certified')}</span>
           </div>
         </div>
       </div>

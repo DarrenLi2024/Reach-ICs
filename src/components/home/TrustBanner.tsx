@@ -1,5 +1,6 @@
 'use client'
 
+import { translator, type Locale } from '@/lib/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { trustStats } from '@/lib/data'
 
@@ -51,18 +52,19 @@ function CountUp({ target, suffix }: { target: number; suffix: string }) {
   )
 }
 
-export function TrustBanner() {
+export function TrustBanner({ locale }: { locale: Locale }) {
+  const t = translator(locale)
   return (
     <section className="relative -mt-1 bg-[#0D1520] py-14 border-y border-white/5">
       <div className="section-padding">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-4">
-          {trustStats.map((stat, i) => (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-4">
+          {trustStats.map((stat) => (
             <div key={stat.label} className="text-center">
               <div className="text-3xl md:text-4xl font-bold text-white mb-1 tracking-tight">
-                <CountUp target={stat.value} suffix={stat.suffix} />
+                {stat.suffix ? <CountUp target={stat.value} suffix={stat.suffix} /> : stat.value}
               </div>
               <p className="text-xs md:text-sm text-slate-400 font-medium uppercase tracking-wide">
-                {stat.label}
+                {t(stat.label)}
               </p>
             </div>
           ))}

@@ -6,10 +6,9 @@ Reach IC Limited（芯创智联）企业官网重构项目。
 
 ## 技术栈
 - Next.js 14 App Router (SSG)
-- Tailwind CSS v4 + 自定义 Design Tokens
+- Tailwind CSS v3 + 自定义 Design Tokens
 - Framer Motion (动画)
-- next-intl (EN主/中辅)
-- MDX (内容)
+- App Router 静态英文、简体中文和德语路由
 
 ## 设计系统
 基于LOGO精确取色：青(#48BFE4) → 绿(#71B941) → 黄(#D6DB30) 三色渐变
@@ -24,12 +23,11 @@ npm run lint     # 代码检查
 ## 目录结构
 ```
 src/
-  app/           # App Router 页面
-  components/    # 可复用组件
-  lib/           # 工具函数、数据
+  app/           # 英文、简体中文和德语路由组
+  components/    # 共享页面和可复用组件
+  lib/           # 工具函数、业务数据、语言文案和元数据
   styles/        # 全局样式
 public/          # 静态资源
-content/         # MDX 内容
 ```
 
 ## Karpathy 编码哲学

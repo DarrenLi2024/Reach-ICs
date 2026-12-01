@@ -1,5 +1,6 @@
 'use client'
 
+import { translator, type Locale } from '@/lib/i18n'
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { supplierNodes, SupplierNode } from '@/lib/data'
@@ -23,7 +24,8 @@ function toPct(lat: number, lng: number) {
   return { x, y }
 }
 
-export function SupplierGlobe() {
+export function SupplierGlobe({ locale }: { locale: Locale }) {
+  const t = translator(locale)
   const [activeNode, setActiveNode] = useState<SupplierNode | null>(null)
 
   return (
@@ -33,15 +35,15 @@ export function SupplierGlobe() {
 
       <div className="section-padding relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#48BFE4] mb-3 block">Global Network</span>
-          <h2 className="heading-lg text-white mb-3">500+ Partners Worldwide</h2>
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#48BFE4] mb-3 block">{t('Global Network')}</span>
+          <h2 className="heading-lg text-white mb-3">{t('500+ Partners Worldwide')}</h2>
         </div>
 
         {/* ====== SINGLE MAP — Photo + Nodes OVERLAY ====== */}
         <div className="relative mx-auto rounded-2xl overflow-hidden border border-white/[0.08]" style={{ maxWidth: 896 }}>
           {/* Photo as map background */}
           <div className="relative w-full" style={{ paddingBottom: '45%' }}>
-            <OptimizedImage src={images.global.network} alt="Global supply chain network" />
+            <OptimizedImage src={images.global.network} alt={t('Global supply chain network')} />
           </div>
 
           {/* Connection lines SVG — on top of photo */}
@@ -93,10 +95,10 @@ export function SupplierGlobe() {
                 >
                   <div className="flex items-center gap-2 mb-1">
                     <Icon size={13} style={{ color: cfg.color }} />
-                    <span className="text-white text-xs font-semibold">{activeNode.city}</span>
-                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-white/[0.06] text-slate-400">{cfg.label}</span>
+                    <span className="text-white text-xs font-semibold">{t(activeNode.city)}</span>
+                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-white/[0.06] text-slate-400">{t(cfg.label)}</span>
                   </div>
-                  <p className="text-[10px] text-slate-400">{activeNode.country} &middot; {activeNode.suppliers} suppliers</p>
+                  <p className="text-[10px] text-slate-400">{t(activeNode.country)} &middot; {activeNode.suppliers} {' ' + t('suppliers')}</p>
                 </motion.div>
               )
             })()}
@@ -108,7 +110,7 @@ export function SupplierGlobe() {
           {Object.entries(typeConfig).map(([key, cfg]) => (
             <div key={key} className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full block" style={{ backgroundColor: cfg.color }} />
-              <span className="text-[10px] text-slate-500">{cfg.label}</span>
+              <span className="text-[10px] text-slate-500">{t(cfg.label)}</span>
             </div>
           ))}
         </div>

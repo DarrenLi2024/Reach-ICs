@@ -1,6 +1,8 @@
+import { translator, type Locale } from '@/lib/i18n'
 import { partnerBrands } from '@/lib/data'
 
-export function BrandMarquee() {
+export function BrandMarquee({ locale }: { locale: Locale }) {
+  const t = translator(locale)
   // Duplicate for seamless loop
   const brands = [...partnerBrands, ...partnerBrands]
 
@@ -8,7 +10,7 @@ export function BrandMarquee() {
     <section className="py-16 bg-white border-y border-slate-200/50 overflow-hidden">
       <div className="text-center mb-10">
         <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
-          Trusted Manufacturer Partners
+          {t('Trusted Manufacturer Partners')}
         </span>
       </div>
 

@@ -1,11 +1,13 @@
 'use client'
 
+import { translator, type Locale } from '@/lib/i18n'
 import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { testimonials } from '@/lib/data'
 import { Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react'
 
-export function TestimonialsSection() {
+export function TestimonialsSection({ locale }: { locale: Locale }) {
+  const t = translator(locale)
   const [active, setActive] = useState(0)
   const [direction, setDirection] = useState(1)
 
@@ -19,21 +21,21 @@ export function TestimonialsSection() {
     return () => clearInterval(timer)
   }, [go])
 
-  const t = testimonials[active]
+  const testimonial = testimonials[active]
 
   return (
     <section className="section-spacing bg-white">
       <div className="section-padding content-container-narrow text-center">
-        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C7924B] mb-3 block">Client Stories</span>
+        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C7924B] mb-3 block">{t('Client Stories')}</span>
         <h2 className="heading-lg text-slate-900 mb-8">
-          Trusted by <span className="text-[#C7924B]">{testimonials.length * 60}+ Clients</span> Worldwide
+          {t('Trusted by') + ' '} <span className="text-[#C7924B]">{testimonials.length * 60}{t('+ Clients')}</span> {' ' + t('Worldwide')}
         </h2>
 
         {/* Carousel */}
         <div className="relative glass-card p-10 md:p-14 min-h-[280px] flex flex-col items-center justify-center">
           {/* Stars */}
           <div className="flex items-center gap-0.5 mb-6">
-            {Array.from({ length: t.rating }).map((_, j) => (
+            {Array.from({ length: testimonial.rating }).map((_, j) => (
               <Star key={j} size={18} className="text-[#C7924B] fill-[#C7924B]" />
             ))}
           </div>
@@ -48,11 +50,11 @@ export function TestimonialsSection() {
               className="flex flex-col items-center">
               <Quote size={28} className="text-[#48BFE4]/10 mb-4" />
               <p className="text-base md:text-lg text-slate-600 leading-relaxed max-w-xl mb-8 italic">
-                &ldquo;{t.quote}&rdquo;
+                &ldquo;{t(testimonial.quote)}&rdquo;
               </p>
               <div>
-                <p className="text-sm font-semibold text-slate-800">{t.name}</p>
-                <p className="text-xs text-slate-400">{t.role}, {t.company}</p>
+                <p className="text-sm font-semibold text-slate-800">{testimonial.name}</p>
+                <p className="text-xs text-slate-400">{t(testimonial.role)}, {t(testimonial.company)}</p>
               </div>
             </motion.div>
           </AnimatePresence>

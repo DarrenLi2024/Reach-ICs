@@ -13,12 +13,12 @@ export const navigation = [
 ] as const
 
 // ---- 核心数据 ----
+export const companyFoundedYear = 2025
+
 export const trustStats = [
-  { label: 'Years Experience', value: 8, suffix: '+' },
-  { label: 'Parts in Database', value: 20, suffix: 'M+' },
+  { label: 'Founded', value: companyFoundedYear },
   { label: 'Clients Served', value: 300, suffix: '+' },
   { label: 'Manufacturer Partners', value: 500, suffix: '+' },
-  { label: 'On-Time Delivery', value: 99.7, suffix: '%' },
   { label: 'Countries Served', value: 30, suffix: '+' },
 ]
 

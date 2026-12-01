@@ -1,5 +1,6 @@
 'use client'
 
+import { translator, type Locale } from '@/lib/i18n'
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { capabilities } from '@/lib/data'
@@ -20,7 +21,8 @@ const colorClasses: Record<string, string> = {
   gold: 'bg-[#C7924B]/10 text-[#C7924B] border-[#C7924B]/20',
 }
 
-export function CapabilitiesSection() {
+export function CapabilitiesSection({ locale }: { locale: Locale }) {
+  const t = translator(locale)
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-80px' })
 
@@ -29,19 +31,19 @@ export function CapabilitiesSection() {
       <div className="section-padding content-container" ref={ref}>
         {/* Hero Photo — 办公室团队 */}
         <div className="relative w-full aspect-[2.5/1] rounded-2xl overflow-hidden mb-16 shadow-lg">
-          <OptimizedImage src={images.office.team} alt="Reach IC team collaborating in modern office" priority />
+          <OptimizedImage src={images.office.team} alt={t('Reach IC team collaborating in modern office')} priority />
         </div>
 
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#48BFE4] mb-4 block">
-            What We Do
+            {t('What We Do')}
           </span>
           <h2 className="heading-lg text-slate-900 mb-4">
-            Value-Driven Semiconductor <span className="text-[#48BFE4]">Channel Services</span>
+            {t('Value-Driven Semiconductor') + ' '} <span className="text-[#48BFE4]">{t('Channel Services')}</span>
           </h2>
           <p className="text-slate-500 leading-relaxed">
-            Beyond distribution — we provide end-to-end supply chain solutions that give you competitive advantage.
+            {t('Beyond distribution — we provide end-to-end supply chain solutions that give you competitive advantage.')}
           </p>
         </div>
 
@@ -60,8 +62,8 @@ export function CapabilitiesSection() {
                 <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl border mb-5 ${colorClasses[cap.color]} group-hover:scale-110 transition-transform`}>
                   <Icon size={22} />
                 </div>
-                <h3 className="text-lg font-semibold text-slate-900 mb-2">{cap.title}</h3>
-                <p className="text-sm text-slate-500 leading-relaxed">{cap.desc}</p>
+                <h3 className="text-lg font-semibold text-slate-900 mb-2">{t(cap.title)}</h3>
+                <p className="text-sm text-slate-500 leading-relaxed">{t(cap.desc)}</p>
               </motion.div>
             )
           })}
