@@ -1,5 +1,5 @@
 // ============================================================
-// Reach IC Website — Mock Data
+// REACH IC Website — Mock Data
 // 所有数据集中管理，便于后续替换为 CMS/API
 // ============================================================
 
@@ -231,7 +231,7 @@ export const testimonials = [
     name: 'Michael Chen',
     role: 'VP of Procurement',
     company: 'NovaTech Industries, USA',
-    quote: 'Reach IC saved our production line when a critical MCU went EOL. They sourced 50,000 units within 3 weeks when no one else could.',
+    quote: 'REACH IC saved our production line when a critical MCU went EOL. They sourced 50,000 units within 3 weeks when no one else could.',
     rating: 5,
   },
   {
@@ -252,14 +252,14 @@ export const testimonials = [
     name: 'Rajesh Patel',
     role: 'CEO',
     company: 'InnoSys Electronics, India',
-    quote: 'As a fast-growing startup, we needed a distributor who understood our pace. Reach IC gave us credit terms and prioritized our urgent orders every time.',
+    quote: 'As a fast-growing startup, we needed a distributor who understood our pace. REACH IC gave us credit terms and prioritized our urgent orders every time.',
     rating: 5,
   },
   {
     name: 'Carlos Oliveira',
     role: 'Operations Director',
     company: 'TecnoComp Ltda, Brazil',
-    quote: 'Navigating Brazil\'s import regulations is complex. Reach IC\'s logistics team handled everything — from customs clearance to last-mile delivery.',
+    quote: 'Navigating Brazil\'s import regulations is complex. REACH IC\'s logistics team handled everything — from customs clearance to last-mile delivery.',
     rating: 5,
   },
 ]
@@ -276,8 +276,8 @@ export const newsArticles = [
   },
   {
     id: '2',
-    title: 'Reach IC Achieves ISO 9001:2015 Recertification',
-    excerpt: 'Following a rigorous audit, Reach IC has been recertified for ISO 9001:2015, reaffirming our commitment to quality management and customer satisfaction.',
+    title: 'REACH IC Achieves ISO 9001:2015 Recertification',
+    excerpt: 'Following a rigorous audit, REACH IC has been recertified for ISO 9001:2015, reaffirming our commitment to quality management and customer satisfaction.',
     date: '2026-04-15',
     category: 'Company',
     image: null,
@@ -302,7 +302,7 @@ export const newsArticles = [
 
 // ---- 时间轴 (About) ----
 export const timeline = [
-  { year: '2025', event: 'Reach IC was founded in Shenzhen, China by Ruby Lee and David Xu — two veterans with deep roots in semiconductor distribution. From day one, the mission was clear: build a nimble, trustworthy alternative to the slow-moving legacy distributors.' },
+  { year: '2025', event: 'REACH IC was founded in Shenzhen, China by Ruby Lee and David Xu — two veterans with deep roots in semiconductor distribution. From day one, the mission was clear: build a nimble, trustworthy alternative to the slow-moving legacy distributors.' },
   { year: '2025', event: 'Within months of launch, the company secured its first major partnerships with leading Asian manufacturers, giving clients direct access to competitive pricing and verified inventory across MCU, FPGA, Memory, and PMIC lines.' },
   { year: '2025', event: 'Achieved ISO 9001:2015 certification and established an in-house quality lab equipped with X-Ray inspection, decapsulation analysis, and functional testing — ensuring every component shipped meets the highest standards.' },
   { year: '2026', event: 'Launched the real-time BOM quoting platform, delivering 24-hour response on complex bills of materials. The proprietary AI matching engine now cross-references millions of parts to find optimal price-availability pairs.' },
@@ -335,17 +335,19 @@ export const teamMembers = [
 ]
 
 // ---- 全球办公室 ----
+export const shenzhenOfficeAddress = '#626 HuaYun Building, Futian District, Shenzhen, China'
+
 export const globalOffices = [
   {
     city: 'Shenzhen',
     role: 'Headquarters',
-    address: '#626 HuaYun Building, FuTian District, Shenzhen, China',
+    address: shenzhenOfficeAddress,
     phone: '+86 139 7219 2481',
   },
   {
     city: 'Hong Kong',
     role: 'Asia-Pacific Hub',
-    address: 'Unit 1508, Tower A, Regent Centre, Kwai Chung, Hong Kong',
+    address: '九龍新浦崗太子道東704號新時代工貿商業中心31字樓A24室',
     phone: '+852 2159 3847',
   },
 

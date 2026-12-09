@@ -4,7 +4,7 @@ import { translator, type Locale } from '@/lib/i18n'
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { certifications } from '@/lib/data'
-import Image from 'next/image'
+import { BrandLogo } from '@/components/layout/BrandLogo'
 import { Shield } from 'lucide-react'
 
 export function CertWall({ locale }: { locale: Locale }) {
@@ -19,12 +19,10 @@ export function CertWall({ locale }: { locale: Locale }) {
           <h2 className="heading-lg text-slate-900 mb-3">{t('Certified') + ' '} <span className="text-[#48BFE4]">{t('Excellence')}</span></h2>
         </div>
 
-        {/* Certificate Photo */}
-        <div className="flex justify-center mb-12">
-          <div className="relative w-full max-w-3xl mx-auto">
-            <Image src="/images/Reach-MP1.webp" alt={t('Reach IC business card')} width={1500} height={900} className="w-full h-auto" priority />
-          </div>
-        </div>
+        <BrandLogo
+          className="mx-auto mb-10 block w-[clamp(10rem,34vw,17rem)] max-w-full"
+          sizes="(min-width: 800px) 272px, (min-width: 470px) 34vw, 160px"
+        />
 
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           {certifications.map((cert, i) => (

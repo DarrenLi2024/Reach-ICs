@@ -31,7 +31,7 @@ export function CapabilitiesSection({ locale }: { locale: Locale }) {
       <div className="section-padding content-container" ref={ref}>
         {/* Hero Photo — 办公室团队 */}
         <div className="relative w-full aspect-[2.5/1] rounded-2xl overflow-hidden mb-16 shadow-lg">
-          <OptimizedImage src={images.office.team} alt={t('Reach IC team collaborating in modern office')} priority />
+          <OptimizedImage src={images.office.team} alt={t('REACH IC team collaborating in modern office')} priority />
         </div>
 
         {/* Header */}

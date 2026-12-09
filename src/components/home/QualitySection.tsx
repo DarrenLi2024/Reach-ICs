@@ -49,7 +49,7 @@ export function QualitySection({ locale }: { locale: Locale }) {
         {/* Lab Photo — 实验室/检测场景 */}
         <div className="max-w-4xl mx-auto mb-12">
           <div className="relative aspect-[2.2/1] rounded-2xl overflow-hidden border border-white/[0.06] shadow-2xl">
-            <OptimizedImage src="/images/qc.jpg" alt={t('Chip inspection in Reach IC quality lab')} />
+            <OptimizedImage src="/images/qc.jpg" alt={t('Chip inspection in REACH IC quality lab')} />
           </div>
         </div>
 

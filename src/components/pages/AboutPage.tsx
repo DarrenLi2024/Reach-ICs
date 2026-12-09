@@ -29,7 +29,7 @@ export default function AboutPage({ locale }: { locale: Locale }) {
             transition={{ delay: 0.15 }}
             className="text-lg text-slate-400 leading-relaxed"
           >
-            {t('Reach IC is a globally trusted independent distributor of electronic components, delivering agile, high-quality support for clients’ supply chain needs across automotive, industrial, medical, and consumer electronics sectors.')}
+            {t('REACH IC is a globally trusted independent distributor of electronic components, delivering agile, high-quality support for clients’ supply chain needs across automotive, industrial, medical, and consumer electronics sectors.')}
           </motion.p>
         </div>
       </section>

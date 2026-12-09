@@ -5,6 +5,7 @@ import { useState, useEffect, type MouseEvent } from 'react'
 import { usePathname } from 'next/navigation'
 import { Menu, X, Phone, Mail, Globe } from 'lucide-react'
 import Link from 'next/link'
+import { BrandLogo } from './BrandLogo'
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -101,28 +102,21 @@ export function Header({ locale }: { locale: Locale }) {
             : 'bg-[#0D1520] border-b border-white/5'
         }`}
       >
-        <div className="section-padding flex items-center justify-between h-16 lg:h-18">
-          {/* Logo */}
-          <Link href={localHref(locale, '/')} className="flex items-center gap-3 group">
-            {/* Logo */}
-            <div className="flex gap-0.5">
-              <div className="w-1.5 h-4 rounded-sm bg-[#48BFE4]" />
-              <div className="w-1.5 h-4 rounded-sm bg-[#71B941]" />
-              <div className="w-1.5 h-4 rounded-sm bg-[#D6DB30]" />
-            </div>
-            <div className="flex items-baseline gap-1">
-              <span className="text-white font-bold text-xl tracking-tight">REACH</span>
-              <span className="text-[#48BFE4] font-bold text-xl tracking-tight">IC</span>
-            </div>
+        <div className="section-padding flex h-16 items-center justify-between gap-3 lg:h-[72px]">
+          <Link href={localHref(locale, '/')} className="shrink-0">
+            <BrandLogo
+              className="block w-28 rounded-md bg-white px-2 py-1.5 min-[375px]:w-32 sm:w-40 lg:w-36 xl:w-44"
+              sizes="(min-width: 1280px) 160px, (min-width: 1024px) 128px, (min-width: 640px) 144px, (min-width: 375px) 112px, 96px"
+            />
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-0.5">
+          <nav className="hidden lg:flex shrink-0 items-center gap-0.5">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={localHref(locale, link.href)}
-                className="px-4 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all"
+                className="whitespace-nowrap px-3 py-2 rounded-lg text-sm xl:px-4 font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all"
               >
                 {t(link.label)}
               </Link>
@@ -130,17 +124,17 @@ export function Header({ locale }: { locale: Locale }) {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex shrink-0 items-center gap-3">
             <Link
               href={localHref(locale, '/contact')}
-              className="px-5 py-2.5 rounded-xl bg-[#48BFE4] text-[#0D1520] text-sm font-semibold hover:bg-[#48BFE4]/90 transition-all hover:shadow-lg hover:shadow-[#48BFE4]/20"
+              className="whitespace-nowrap px-4 py-2.5 rounded-xl xl:px-5 bg-[#48BFE4] text-[#0D1520] text-sm font-semibold hover:bg-[#48BFE4]/90 transition-all hover:shadow-lg hover:shadow-[#48BFE4]/20"
             >
               {t('Upload BOM')}
             </Link>
           </div>
 
           {/* Mobile Menu Toggle */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2 lg:hidden">
             {languageLinks}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}

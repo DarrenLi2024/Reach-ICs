@@ -1,7 +1,7 @@
-# CLAUDE.md — Reach IC Website
+# CLAUDE.md — REACH IC Website
 
 ## 项目概述
-Reach IC Limited（芯创智联）企业官网重构项目。
+REACH IC Limited企业官网重构项目。
 全球独立电子元器件分销商，外贸导向型B2B网站。
 
 ## 技术栈

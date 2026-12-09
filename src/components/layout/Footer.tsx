@@ -1,7 +1,8 @@
 import { translator, localHref, type Locale } from '@/lib/i18n'
 import Link from 'next/link'
+import { BrandLogo } from './BrandLogo'
 import { Mail, Phone, MapPin, Linkedin, MessageCircle, ExternalLink } from 'lucide-react'
-import { productCategories } from '@/lib/data'
+import { productCategories, shenzhenOfficeAddress } from '@/lib/data'
 
 const footerLinks = {
   Company: [
@@ -31,24 +32,14 @@ export function Footer({ locale }: { locale: Locale }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-2 space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="flex gap-0.5">
-                <div className="w-1.5 h-5 rounded-sm bg-[#48BFE4]" />
-                <div className="w-1.5 h-5 rounded-sm bg-[#71B941]" />
-                <div className="w-1.5 h-5 rounded-sm bg-[#D6DB30]" />
-              </div>
-              <div className="flex items-baseline gap-1">
-                <span className="text-white font-bold text-xl">REACH</span>
-                <span className="text-[#48BFE4] font-bold text-xl">IC</span>
-              </div>
-            </div>
+            <BrandLogo className="block w-40 max-w-full rounded-md bg-white px-3 py-2 sm:w-44" sizes="(min-width: 640px) 152px, 136px" />
             <p className="text-sm leading-relaxed max-w-sm">
               {t('Your reliable global electronic component partner. ISO 9001 certified, 500+ manufacturer partnerships, delivering quality and agility worldwide.')}
             </p>
             <div className="flex items-center gap-1.5 text-xs text-slate-400/50">
               <MapPin size={12} className="text-[#48BFE4] shrink-0" />
               <span>
-                {t('#626 HuaYun Building, Futian District, Shenzhen, China')}
+                {t(shenzhenOfficeAddress)}
               </span>
             </div>
             <div className="flex items-center gap-3 pt-1">
@@ -85,7 +76,7 @@ export function Footer({ locale }: { locale: Locale }) {
       {/* Bottom Bar */}
       <div className="border-t border-white/5">
         <div className="section-padding py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-          <p>© {new Date().getFullYear()} {' ' + t('Reach IC Limited. All rights reserved.')}</p>
+          <p>© {new Date().getFullYear()} {' ' + t('REACH IC Limited. All rights reserved.')}</p>
           <div className="flex items-center gap-4">
             <Link href="#" className="hover:text-[#48BFE4] transition-colors">{t('Privacy Policy')}</Link>
             <Link href="#" className="hover:text-[#48BFE4] transition-colors">{t('Terms of Service')}</Link>

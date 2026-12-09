@@ -1,6 +1,6 @@
-# Reach IC Limited — 企业官网重构
+# REACH IC Limited — 企业官网重构
 
-**芯创智联** 全球电子元器件分销商企业官网。
+**REACH IC** 全球电子元器件分销商企业官网。
 
 基于 Next.js 14 + Tailwind CSS + Framer Motion 构建的现代外贸型B2B网站。
 
