@@ -1,9 +1,9 @@
 'use client'
 
-import { translator, localHref, locales, type Locale } from '@/lib/i18n'
-import { useState, useEffect, type MouseEvent } from 'react'
+import { localHref, locales, translator, type Locale } from '@/lib/i18n'
 import { usePathname } from 'next/navigation'
-import { Menu, X, Phone, Mail, Globe } from 'lucide-react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { ArrowUpRight, Check, Globe, Mail, Menu, Phone, X } from 'lucide-react'
 import Link from 'next/link'
 import { BrandLogo } from './BrandLogo'
 
@@ -16,13 +16,27 @@ const navLinks = [
   { label: 'Contact', href: '/contact' },
 ]
 
+const quoteButton = 'rounded-xl bg-[#48BFE4] px-4 py-2.5 text-sm font-semibold text-[#0D1520] transition-colors hover:bg-[#68ccea]'
+
 export function Header({ locale }: { locale: Locale }) {
   const t = translator(locale)
   const pathname = usePathname()
   const currentPath = locale === 'en' ? pathname : pathname.slice(locale.length + 1) || '/'
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = previousOverflow }
+  }, [open])
+
+  const closePanel = () => dialog.current?.close()
 
   const switchLanguage = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    closePanel()
     const { search, hash } = window.location
     if (!search && !hash) return
 
@@ -30,152 +44,135 @@ export function Header({ locale }: { locale: Locale }) {
     window.location.assign(event.currentTarget.href + search + hash)
   }
 
-  const languageLinks = (
-    <nav aria-label={t('Language')} className="flex items-center gap-1">
-      <Globe aria-hidden="true" size={14} className="hidden text-slate-400 lg:block" />
-      {Object.entries(locales).map(([language, { lang, name, shortName }]) => {
-        const label = <><span className="lg:hidden">{shortName}</span><span className="hidden lg:inline">{name}</span></>
-        const style = 'inline-flex min-h-9 items-center rounded-md px-1.5 text-xs font-medium lg:px-2'
-        return language === locale ? (
-          <span key={lang} lang={lang} aria-current="true" aria-label={name} className={`${style} text-[#48BFE4]`}>
-            {label}
-          </span>
-        ) : (
-          <Link
-            key={lang}
-            href={localHref(language as Locale, currentPath)}
-            hrefLang={lang}
-            lang={lang}
-            aria-label={name}
-            onClick={switchLanguage}
-            className={`${style} text-slate-300 hover:bg-white/5 hover:text-white`}
-          >
-            {label}
-          </Link>
-        )
-      })}
-    </nav>
-  )
-  const [scrolled, setScrolled] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
-  }, [mobileOpen])
-
   return (
-    <>
-      {/* Top Bar */}
-      <div className="hidden lg:block bg-[#0D1520] text-slate-400 text-xs font-medium">
-        <div className="section-padding flex items-center justify-between h-9">
-          <div className="flex items-center gap-6">
-            <a href="tel:+8613972192481" className="flex items-center gap-1.5 hover:text-[#48BFE4] transition-colors">
-              <Phone size={12} /> +86 139 7219 2481
-            </a>
-            <span className="w-px h-3 bg-slate-400/20" />
-            <a href="mailto:ruby@reach-ics.com" className="flex items-center gap-1.5 hover:text-[#48BFE4] transition-colors">
-              <Mail size={12} /> ruby@reach-ics.com
-            </a>
-            {languageLinks}
-          </div>
-          <Link href={localHref(locale, '/contact')} className="text-[#48BFE4] hover:text-[#48BFE4]-deep transition-colors font-semibold">
-            {t('Request Quote →')}
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
+      <div className="section-padding flex h-16 items-center justify-between gap-3 lg:h-[72px]">
+        <Link href={localHref(locale, '/')} className="shrink-0">
+          <BrandLogo
+            className="block w-24 min-[375px]:w-28 sm:w-36 lg:w-32 xl:w-40"
+            sizes="(min-width: 1280px) 160px, (min-width: 1024px) 128px, (min-width: 640px) 144px, (min-width: 375px) 112px, 96px"
+          />
+        </Link>
+
+        <nav aria-label={t('Navigation')} className="hidden items-center gap-0.5 lg:flex">
+          {navLinks.map(link => (
+            <Link
+              key={link.href}
+              href={localHref(locale, link.href)}
+              aria-current={currentPath === link.href ? 'page' : undefined}
+              className="whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 aria-[current=page]:bg-[#e9f7fc] aria-[current=page]:text-[#125577] xl:px-4"
+            >
+              {t(link.label)}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex shrink-0 items-center gap-2 lg:gap-3">
+          <Link href={localHref(locale, '/contact')} className={`hidden whitespace-nowrap lg:block ${quoteButton}`}>
+            {t('Upload BOM')}
           </Link>
+          <button
+            type="button"
+            aria-label={t('Open menu')}
+            aria-controls="site-sidebar"
+            aria-expanded={open}
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 px-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            onClick={() => {
+              dialog.current?.showModal()
+              setOpen(true)
+            }}
+          >
+            <Menu aria-hidden="true" size={19} />
+            <span className="hidden xl:inline">{t('Menu')}</span>
+          </button>
         </div>
       </div>
 
-      {/* Main Header */}
-      <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'bg-[#0D1520]/90 backdrop-blur-xl border-b border-white/5 shadow-lg shadow-black/10'
-            : 'bg-[#0D1520] border-b border-white/5'
-        }`}
+      <dialog
+        ref={dialog}
+        id="site-sidebar"
+        aria-labelledby="site-sidebar-title"
+        onClose={() => setOpen(false)}
+        onClick={event => { if (event.target === event.currentTarget) closePanel() }}
+        className="fixed inset-y-0 left-auto right-0 m-0 h-dvh max-h-none w-full max-w-sm overflow-y-auto overscroll-contain border-0 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-[#0D1520]/40"
       >
-        <div className="section-padding flex h-16 items-center justify-between gap-3 lg:h-[72px]">
-          <Link href={localHref(locale, '/')} className="shrink-0">
-            <BrandLogo
-              className="block w-28 rounded-md bg-white px-2 py-1.5 min-[375px]:w-32 sm:w-40 lg:w-36 xl:w-44"
-              sizes="(min-width: 1280px) 160px, (min-width: 1024px) 128px, (min-width: 640px) 144px, (min-width: 375px) 112px, 96px"
-            />
-          </Link>
-
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex shrink-0 items-center gap-0.5">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={localHref(locale, link.href)}
-                className="whitespace-nowrap px-3 py-2 rounded-lg text-sm xl:px-4 font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all"
-              >
-                {t(link.label)}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Desktop CTA */}
-          <div className="hidden lg:flex shrink-0 items-center gap-3">
-            <Link
-              href={localHref(locale, '/contact')}
-              className="whitespace-nowrap px-4 py-2.5 rounded-xl xl:px-5 bg-[#48BFE4] text-[#0D1520] text-sm font-semibold hover:bg-[#48BFE4]/90 transition-all hover:shadow-lg hover:shadow-[#48BFE4]/20"
-            >
-              {t('Upload BOM')}
-            </Link>
-          </div>
-
-          {/* Mobile Menu Toggle */}
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2 lg:hidden">
-            {languageLinks}
+        <div className="min-h-full">
+          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
+            <h2 id="site-sidebar-title" className="text-lg font-semibold">{t('Menu')}</h2>
             <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="p-2 text-white hover:text-[#48BFE4] transition-colors"
-              aria-label={t('Toggle menu')}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-nav"
+              type="button"
+              aria-label={t('Close menu')}
+              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+              onClick={closePanel}
             >
-              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+              <X aria-hidden="true" size={22} />
             </button>
           </div>
-        </div>
 
-        {/* Mobile Nav */}
-        <div
-          id="mobile-nav"
-          className={`lg:hidden fixed inset-x-0 top-[64px] bottom-0 bg-[#0D1520] z-40 transition-all duration-300 ${
-            mobileOpen ? 'opacity-100 translate-y-0' : 'invisible opacity-0 -translate-y-4 pointer-events-none'
-          }`}
-        >
-          <nav className="flex flex-col p-6 gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={localHref(locale, link.href)}
-                onClick={() => setMobileOpen(false)}
-                className="px-4 py-3 rounded-xl text-lg font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all"
-              >
-                {t(link.label)}
-              </Link>
-            ))}
-            <Link
-              href={localHref(locale, '/contact')}
-              onClick={() => setMobileOpen(false)}
-              className="mt-4 px-5 py-3.5 rounded-xl bg-[#48BFE4] text-[#0D1520] text-center text-base font-semibold hover:bg-[#48BFE4]/90 transition-all"
-            >
-              {t('Upload BOM')}
+          <div className="space-y-7 px-6 py-6">
+            <nav aria-label={t('Navigation')} className="grid grid-cols-2 gap-1 lg:hidden">
+              {navLinks.map(link => (
+                <Link
+                  key={link.href}
+                  href={localHref(locale, link.href)}
+                  aria-current={currentPath === link.href ? 'page' : undefined}
+                  onClick={closePanel}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 aria-[current=page]:bg-[#e9f7fc] aria-[current=page]:text-[#125577]"
+                >
+                  {t(link.label)}
+                </Link>
+              ))}
+            </nav>
+
+            <div>
+              <h3 className="mb-3 text-sm font-semibold">{t('Contact Information')}</h3>
+              <div className="space-y-1">
+                <a href="tel:+8613972192481" className="flex min-h-10 items-center gap-3 rounded-lg px-2 text-sm text-slate-700 hover:bg-slate-100">
+                  <Phone aria-hidden="true" size={17} className="text-[#1676B9]" /> +86 139 7219 2481
+                </a>
+                <a href="mailto:ruby@reach-ics.com" className="flex min-h-10 items-center gap-3 rounded-lg px-2 text-sm text-slate-700 hover:bg-slate-100">
+                  <Mail aria-hidden="true" size={17} className="text-[#1676B9]" /> ruby@reach-ics.com
+                </a>
+              </div>
+            </div>
+
+            <nav aria-labelledby="site-language-title" className="border-t border-slate-200 pt-5">
+              <h3 id="site-language-title" className="mb-3 flex items-center gap-2 text-sm font-semibold">
+                <Globe aria-hidden="true" size={17} className="text-[#1676B9]" /> {t('Language')}
+              </h3>
+              <ul className="space-y-1">
+                {(Object.keys(locales) as Locale[]).map(language => {
+                  const { lang, name } = locales[language]
+                  const style = 'flex min-h-10 items-center justify-between rounded-lg px-3 text-sm font-medium'
+                  return (
+                    <li key={language}>
+                      {language === locale ? (
+                        <span lang={lang} aria-current="true" className={`${style} bg-[#e9f7fc] text-[#125577]`}>
+                          {name} <Check aria-hidden="true" size={16} />
+                        </span>
+                      ) : (
+                        <Link
+                          href={localHref(language, currentPath)}
+                          hrefLang={lang}
+                          lang={lang}
+                          onClick={switchLanguage}
+                          className={`${style} text-slate-700 hover:bg-slate-100`}
+                        >
+                          {name}
+                        </Link>
+                      )}
+                    </li>
+                  )
+                })}
+              </ul>
+            </nav>
+
+            <Link href={localHref(locale, '/contact')} onClick={closePanel} className={`flex items-center justify-between gap-2 ${quoteButton}`}>
+              {t('Request Quote')} <ArrowUpRight aria-hidden="true" size={17} />
             </Link>
-          </nav>
+          </div>
         </div>
-      </header>
-    </>
+      </dialog>
+    </header>
   )
 }

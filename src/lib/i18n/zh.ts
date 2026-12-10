@@ -331,4 +331,9 @@ export const zh: Readonly<Record<string, string>> = {
   "Language": "网站语言",
   "Request quality policy by email": "邮件索取质量方针",
   "Component sourcing inquiry": "元器件采购询价",
+  "Navigation": "导航",
+  "Menu": "菜单",
+  "Open menu": "打开菜单",
+  "Close menu": "关闭菜单",
+  "Request Quote": "获取报价",
 }

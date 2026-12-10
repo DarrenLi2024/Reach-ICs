@@ -332,4 +332,9 @@ export const de: Readonly<Record<string, string>> = {
   "Language": "Sprache",
   "Request quality policy by email": "Qualitätsrichtlinie per E-Mail anfordern",
   "Component sourcing inquiry": "Anfrage zur Bauteilbeschaffung",
+  "Navigation": "Navigation",
+  "Menu": "Menü",
+  "Open menu": "Menü öffnen",
+  "Close menu": "Menü schließen",
+  "Request Quote": "Angebot anfragen",
 }
