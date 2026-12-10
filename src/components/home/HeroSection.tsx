@@ -56,7 +56,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
       {/* ---- 主内容 — 精确垂直 & 水平居中 ---- */}
       <motion.div style={{ opacity, y }} className="relative z-20 w-full">
         <div className="section-padding content-container">
-          <div className="flex flex-col items-center text-center max-w-[720px] mx-auto py-12">
+          <div className={`mx-auto flex flex-col items-center py-12 text-center ${locale === 'zh' ? 'max-w-[880px]' : 'max-w-[720px]'}`}>
 
             {/* ---- BADGE ROW ---- */}
             <motion.div
@@ -81,10 +81,12 @@ export function HeroSection({ locale }: { locale: Locale }) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.12, ease: [0.25, 0.1, 0.25, 1] }}
-              className="text-[3.5rem] md:text-[5rem] lg:text-[6rem] font-black text-white leading-[0.95] tracking-[-0.03em] mb-6"
+              className={`mb-6 font-black tracking-[-0.03em] text-white ${locale === 'zh'
+                ? 'flex flex-col flex-wrap items-center justify-center gap-y-1 text-[clamp(2.5rem,6.8vw,5.25rem)] leading-[1.12] sm:flex-row sm:gap-x-[0.13em]'
+                : 'text-[3.5rem] leading-[0.95] md:text-[5rem] lg:text-[6rem]'}`}
             >
-              {t('Global ICs,')}{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#48BFE4] via-[#71B941] to-[#D6DB30]">
+              {locale === 'zh' ? <span className="whitespace-nowrap">{t('Global ICs,')}</span> : t('Global ICs,')}{' '}
+              <span className={`bg-gradient-to-r from-[#48BFE4] via-[#71B941] to-[#D6DB30] bg-clip-text text-transparent ${locale === 'zh' ? 'whitespace-nowrap' : ''}`}>
                 {t('Reached')}
               </span>
             </motion.h1>
@@ -93,7 +95,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
-              className="text-lg text-slate-400 max-w-[480px] mb-12 leading-relaxed"
+              className="mb-12 max-w-[480px] text-balance text-lg leading-relaxed text-slate-400"
             >
               {t('Your global partner for electronic component sourcing — agile, quality-driven, worldwide reach.')}
             </motion.p>

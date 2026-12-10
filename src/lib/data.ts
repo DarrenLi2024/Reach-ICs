@@ -124,11 +124,26 @@ export const productCategories = [
 
 // ---- 合作品牌 ----
 export const partnerBrands = [
-  'Texas Instruments', 'Analog Devices', 'STMicroelectronics', 'Infineon',
-  'NXP Semiconductors', 'ON Semiconductor', 'Microchip', 'Renesas',
-  'Murata', 'TDK', 'TE Connectivity', 'Molex',
-  'Vishay', 'Broadcom', 'Intel', 'Samsung',
-  'Qualcomm', 'Nordic Semiconductor', 'Espressif', 'Silicon Labs',
+  { name: 'Texas Instruments', asset: 'texas-instruments' },
+  { name: 'Analog Devices', asset: 'analog-devices' },
+  { name: 'STMicroelectronics', asset: 'stmicroelectronics' },
+  { name: 'Infineon', asset: 'infineon' },
+  { name: 'NXP Semiconductors', asset: 'nxp-semiconductors' },
+  { name: 'ON Semiconductor', asset: 'on-semiconductor' },
+  { name: 'Microchip', asset: 'microchip' },
+  { name: 'Renesas', asset: 'renesas' },
+  { name: 'Murata', asset: 'murata' },
+  { name: 'TDK', asset: 'tdk' },
+  { name: 'TE Connectivity', asset: 'te-connectivity' },
+  { name: 'Molex', asset: 'molex' },
+  { name: 'Vishay', asset: 'vishay' },
+  { name: 'Broadcom', asset: 'broadcom' },
+  { name: 'Intel', asset: 'intel' },
+  { name: 'Samsung', asset: 'samsung' },
+  { name: 'Qualcomm', asset: 'qualcomm' },
+  { name: 'Nordic Semiconductor', asset: 'nordic-semiconductor' },
+  { name: 'Espressif', asset: 'espressif' },
+  { name: 'Silicon Labs', asset: 'silicon-labs' },
 ]
 
 // ---- 品质管控流程 ----

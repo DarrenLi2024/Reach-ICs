@@ -10,7 +10,7 @@ import { BomUploadZone } from '@/components/home/BomUploadZone'
 import { ProductSection } from '@/components/home/ProductSection'
 
 // --- Below Fold — Lazy Loaded ---
-const BrandMarquee       = dynamic(() => import('@/components/home/BrandMarquee').then(m => ({ default: m.BrandMarquee })))
+const ManufacturerGrid       = dynamic(() => import('@/components/home/ManufacturerGrid').then(m => ({ default: m.ManufacturerGrid })))
 const QualitySection     = dynamic(() => import('@/components/home/QualitySection').then(m => ({ default: m.QualitySection })))
 const MarketDashboard    = dynamic(() => import('@/components/home/MarketDashboard').then(m => ({ default: m.MarketDashboard })))
 const SupplierGlobe      = dynamic(() => import('@/components/home/SupplierGlobe').then(m => ({ default: m.SupplierGlobe })))
@@ -40,7 +40,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
       <ProductSection locale={locale} />
 
       {/* Lazy */}
-      <Suspense fallback={<Loading />}><BrandMarquee locale={locale} /></Suspense>
+      <Suspense fallback={<Loading />}><ManufacturerGrid locale={locale} /></Suspense>
       <Suspense fallback={<Loading />}><QualitySection locale={locale} /></Suspense>
       <Suspense fallback={<Loading />}><MarketDashboard locale={locale} /></Suspense>
       <Suspense fallback={<Loading />}><SupplierGlobe locale={locale} /></Suspense>
