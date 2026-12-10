@@ -15,6 +15,8 @@ module.exports = {
         'marquee': 'marquee 30s linear infinite',
         'marquee-reverse': 'marquee 25s linear infinite reverse',
         'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+        'map-ripple': 'mapRipple 2.8s ease-out infinite',
+        'map-breathe': 'mapBreathe 2.8s ease-in-out infinite',
       },
       keyframes: {
         fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
@@ -29,6 +31,14 @@ module.exports = {
         pulseGlow: {
           '0%, 100%': { boxShadow: '0 0 20px rgba(72,191,228,0.3)' },
           '50%': { boxShadow: '0 0 40px rgba(72,191,228,0.1)' },
+        },
+        mapRipple: {
+          '0%': { transform: 'scale(0.65)', opacity: '0.75' },
+          '85%, 100%': { transform: 'scale(1.8)', opacity: '0' },
+        },
+        mapBreathe: {
+          '0%, 100%': { transform: 'scale(1)', opacity: '1' },
+          '50%': { transform: 'scale(0.88)', opacity: '0.8' },
         },
       },
     },

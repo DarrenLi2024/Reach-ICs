@@ -9,22 +9,22 @@ const mapWidth = 1200
 const mapHeight = 500
 
 const markerTypes = {
-  hq: { label: 'HQ', color: '#16594b' },
-  warehouse: { label: 'Warehouse', color: '#22759b' },
+  hq: { label: 'HQ', color: '#087b9c' },
+  warehouse: { label: 'Warehouse', color: '#48698a' },
   partner: { label: 'Partner Hub', color: '#528127' },
   office: { label: 'Office', color: '#946024' },
 } as const
 
-// Positions reserve room for the longest of the three language labels.
-const labelPositions: Record<string, { x: number; y: number }> = {
-  us: { x: 109, y: 124 },
-  kr: { x: 874, y: 49 },
-  jp: { x: 1052, y: 111 },
-  sz: { x: 757, y: 116 },
-  hk: { x: 762, y: 245 },
-  tw: { x: 1027, y: 256 },
-  th: { x: 574, y: 188 },
-  my: { x: 783, y: 333 },
+// Each route has its own vertical lane, with the label attached at its nearest edge.
+const labelPositions: Record<string, { x: number; y: number; bendX: number }> = {
+  us: { x: 200, y: 124, bendX: 220 },
+  kr: { x: 931, y: 62, bendX: 970 },
+  jp: { x: 1044, y: 112, bendX: 1029 },
+  sz: { x: 824, y: 136, bendX: 865 },
+  hk: { x: 1044, y: 278, bendX: 990 },
+  tw: { x: 1044, y: 194, bendX: 1007 },
+  th: { x: 800, y: 234, bendX: 848 },
+  my: { x: 800, y: 336, bendX: 855 },
 }
 
 function mapPoint(node: SupplierNode) {
@@ -66,10 +66,13 @@ export function SupplierGlobe({ locale }: { locale: Locale }) {
                 return (
                   <path
                     key={node.id}
-                    d={`M${point.x} ${point.y} L${label.x} ${label.y}`}
+                    d={`M${point.x} ${point.y} H${label.bendX} V${label.y} H${label.x}`}
                     fill="none"
-                    stroke={selected ? markerTypes[node.type].color : '#82958d'}
-                    strokeWidth={selected ? 1.6 : 1}
+                    stroke={node.type === 'hq' || selected ? markerTypes[node.type].color : '#82958d'}
+                    strokeWidth={node.type === 'hq' ? 1.8 : selected ? 1.5 : 1}
+                    strokeDasharray={node.type === 'hq' || selected ? undefined : '3 3'}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     vectorEffect="non-scaling-stroke"
                   />
                 )
@@ -81,21 +84,37 @@ export function SupplierGlobe({ locale }: { locale: Locale }) {
               const label = labelPositions[node.id]
               const type = markerTypes[node.type]
               const selected = node.id === activeId
+              const isHeadquarters = node.type === 'hq'
 
               return (
                 <div key={node.id}>
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-white sm:border-2 ${selected ? 'z-10 h-2.5 w-2.5 ring-2 ring-[#a5c69c] sm:h-4 sm:w-4' : 'h-1.5 w-1.5 sm:h-3 sm:w-3'}`}
-                    style={{ ...mapPosition(point.x, point.y), backgroundColor: type.color }}
-                  />
+                    className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 ${selected ? 'z-10' : ''}`}
+                    style={mapPosition(point.x, point.y)}
+                  >
+                    {isHeadquarters ? (
+                      <span className="relative block h-2.5 w-2.5 sm:h-3.5 sm:w-3.5">
+                        <span className="absolute -inset-1 rounded-full border border-[#48BFE4]/60 motion-safe:animate-map-ripple" />
+                        <span className="absolute -inset-1 hidden rounded-full border border-[#48BFE4]/60 motion-safe:block motion-safe:animate-map-ripple motion-safe:[animation-delay:1.4s]" />
+                        <span className="absolute inset-0 motion-safe:animate-map-breathe">
+                          <span className="block h-full w-full rotate-45 rounded-[2px] border border-[#087b9c] bg-[#48BFE4] shadow-[0_0_0_1px_white]" />
+                        </span>
+                      </span>
+                    ) : (
+                      <span
+                        className={`block rounded-full border border-white sm:border-2 ${selected ? 'h-2.5 w-2.5 ring-2 ring-[#a5c69c] sm:h-4 sm:w-4' : 'h-1.5 w-1.5 sm:h-3 sm:w-3'}`}
+                        style={{ backgroundColor: type.color }}
+                      />
+                    )}
+                  </span>
                   <button
                     type="button"
                     aria-pressed={selected}
                     aria-controls="supplier-network-location"
                     onClick={() => setActiveId(node.id)}
                     style={mapPosition(label.x, label.y)}
-                    className={`absolute z-20 hidden -translate-y-1/2 whitespace-nowrap rounded-md border px-2.5 py-1.5 text-left leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#376b30] lg:block ${selected ? 'border-[#a5c69c] bg-[#f0f7ec]' : 'border-[#dce6e0] bg-white hover:border-[#a5c69c]'}`}
+                    className={`absolute z-20 hidden -translate-y-1/2 whitespace-nowrap rounded-md border px-2.5 py-1.5 text-left leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#376b30] lg:block ${label.x < point.x ? '-translate-x-full' : ''} ${isHeadquarters ? 'border-[#a3d6e5] bg-[#edfaff]' : selected ? 'border-[#a5c69c] bg-[#f0f7ec]' : 'border-[#dce6e0] bg-white hover:border-[#a5c69c]'}`}
                   >
                     <span className="block text-[10px] font-semibold" style={{ color: type.color }}>{t(type.label)}</span>
                     <span className="text-sm font-semibold text-[#0D1520]">{t(node.city)}</span>
